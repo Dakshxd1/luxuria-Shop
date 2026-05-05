@@ -7,10 +7,18 @@ import { Filter, SlidersHorizontal } from "lucide-react";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ sort?: string; min?: string; max?: string; search?: string }>;
+  searchParams: Promise<{
+    sort?: string;
+    min?: string;
+    max?: string;
+    search?: string;
+  }>;
 }
 
-export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: CategoryPageProps) {
   const { slug } = await params;
   const { sort, min, max, search } = await searchParams;
   const supabase = await createClient();
@@ -35,16 +43,21 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   if (max) query = query.lte("price", Number(max));
 
   if (sort === "price_asc") query = query.order("price", { ascending: true });
-  else if (sort === "price_desc") query = query.order("price", { ascending: false });
-  else if (sort === "newest") query = query.order("created_at", { ascending: false });
+  else if (sort === "price_desc")
+    query = query.order("price", { ascending: false });
+  else if (sort === "newest")
+    query = query.order("created_at", { ascending: false });
   else query = query.order("is_featured", { ascending: false });
 
   const { data: products } = await query;
 
   const categoryDescriptions: Record<string, string> = {
-    plywood: "Premium quality plywood sheets crafted for construction and furniture excellence.",
-    kirana: "Everyday essentials and grocery items sourced from trusted suppliers.",
-    "real-estate": "Exclusive property listings handpicked for discerning investors.",
+    plywood:
+      "Premium quality plywood sheets crafted for construction and furniture excellence.",
+    kirana:
+      "Everyday essentials and grocery items sourced from trusted suppliers.",
+    "real-estate":
+      "Exclusive property listings handpicked for discerning investors.",
   };
 
   return (
@@ -56,14 +69,17 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           <div
             className="absolute inset-0 opacity-20"
             style={{
-              backgroundImage: `radial-gradient(ellipse at 30% 60%, rgba(212, 175, 55, 0.2) 0%, transparent 60%)`
+              backgroundImage: `radial-gradient(ellipse at 30% 60%, rgba(212, 175, 55, 0.2) 0%, transparent 60%)`,
             }}
           />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="section-label mb-4">
-            <Link href="/" className="hover:text-gold-400 transition-colors">Home</Link>
-            {" / "}{category.name}
+            <Link href="/" className="hover:text-gold-400 transition-colors">
+              Home
+            </Link>
+            {" / "}
+            {category.name}
           </p>
           <h1 className="display-heading text-5xl sm:text-7xl">
             <span className="gold-text">{category.name}</span>
@@ -80,7 +96,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       {/* Filter Bar */}
       <div className="sticky top-16 sm:top-20 z-40 glass-dark border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4 overflow-x-auto">
-          <SlidersHorizontal size={16} className="text-gold-400 flex-shrink-0" />
+          <SlidersHorizontal
+            size={16}
+            className="text-gold-400 flex-shrink-0"
+          />
 
           <form className="flex items-center gap-3 flex-wrap">
             <input
@@ -120,7 +139,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               </>
             )}
 
-            <button type="submit" className="luxury-btn py-1.5 flex items-center gap-2">
+            <button
+              type="submit"
+              className="luxury-btn py-1.5 flex items-center gap-2"
+            >
               <Filter size={12} /> Filter
             </button>
           </form>
@@ -131,13 +153,21 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {!products || products.length === 0 ? (
           <div className="text-center py-32">
-            <p className="font-display text-4xl text-muted-foreground">No products found</p>
-            <p className="text-muted-foreground text-sm mt-3">Try adjusting your filters</p>
+            <p className="font-display text-4xl text-muted-foreground">
+              No products found
+            </p>
+            <p className="text-muted-foreground text-sm mt-3">
+              Try adjusting your filters
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} categorySlug={slug} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                categorySlug={slug}
+              />
             ))}
           </div>
         )}
